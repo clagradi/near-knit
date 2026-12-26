@@ -1,0 +1,96 @@
+{
+  "request": {
+    "date": "2026-12-25",
+    "width": 64,
+    "skill": "beginner"
+  },
+  "runtime": "v26.10.0",
+  "result": "ready",
+  "source": {
+    "provider": "NASA NeoWs",
+    "mode": "live",
+    "retrievedAt": "2026-12-26T14:36:33.219Z",
+    "date": "2026-12-25",
+    "url": "https://api.nasa.gov/#NeoWs"
+  },
+  "count": 5,
+  "selected": {
+    "id": "3959221",
+    "name": "(2019 YZ3)",
+    "date": "2026-12-25",
+    "lunarDistance": 22.8487852319,
+    "kilometers": 8786965.559844976,
+    "velocityKmS": 21.976603705,
+    "diameterMeters": {
+      "min": 149.4703242356,
+      "max": 334.2258056097
+    },
+    "hazardous": true,
+    "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3959221",
+    "source": {
+      "provider": "NASA NeoWs",
+      "mode": "live",
+      "retrievedAt": "2026-12-26T14:36:33.219Z",
+      "date": "2026-12-25",
+      "url": "https://api.nasa.gov/#NeoWs"
+    }
+  },
+  "chart": {
+    "width": 64,
+    "height": 59,
+    "catches": 750
+  },
+  "repeat": {
+    "status": "ready",
+    "source": {
+      "provider": "NASA NeoWs",
+      "mode": "snapshot",
+      "retrievedAt": "2026-12-26T14:36:33.219Z",
+      "date": "2026-12-25",
+      "url": "https://api.nasa.gov/#NeoWs"
+    },
+    "selected": "3739257",
+    "fallbacks": [
+      {
+        "type": "snapshot",
+        "date": "2026-12-25",
+        "message": "Saved observations reused; not live NASA data."
+      },
+      {
+        "type": "history",
+        "skippedIds": [
+          "3959221"
+        ],
+        "message": "Skipped 1 already-made asteroid ID(s) from local history; selected another on the eligible date."
+      }
+    ]
+  },
+  "audit": [
+    {
+      "step": "plan",
+      "message": "Seek an Earth approach on 2026-12-25; rank by smallest lunar distance; adapt to beginner, 64 stitches."
+    },
+    {
+      "step": "acquire",
+      "date": "2026-12-25",
+      "message": "Requesting one date from the selected provider."
+    },
+    {
+      "step": "observe",
+      "date": "2026-12-25",
+      "count": 5,
+      "mode": "live",
+      "message": "5 valid Earth approach records; source mode: live."
+    },
+    {
+      "step": "select",
+      "id": "3959221",
+      "date": "2026-12-25",
+      "message": "Closest unused Earth approach in the nearest eligible date group: 22.8487852319 lunar distances."
+    },
+    {
+      "step": "adapt",
+      "message": "Two-color, readable asteroid silhouette with short floats or explicit catch points; no shaping in the chart."
+    }
+  ]
+}

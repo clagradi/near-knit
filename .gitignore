@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+*.log
+near-knit-output/
+reports-local/
+*.webm
+playwright-report/
+.nk-store/
+*.tmp

@@ -1,0 +1,116 @@
+{
+  "records": [
+    {
+      "id": "3738928",
+      "name": "(2015 YP1)",
+      "date": "2026-12-25",
+      "lunarDistance": 93.8974488185,
+      "kilometers": 36110175.68555685,
+      "velocityKmS": 8.0995915482,
+      "diameterMeters": {
+        "min": 67.6947481137,
+        "max": 151.370058502
+      },
+      "hazardous": false,
+      "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3738928",
+      "source": {
+        "provider": "NASA NeoWs",
+        "mode": "published",
+        "retrievedAt": "2026-12-26T14:40:04.039Z",
+        "date": "2026-12-25",
+        "url": "https://api.nasa.gov/#NeoWs"
+      }
+    },
+    {
+      "id": "3739257",
+      "name": "(2016 AG9)",
+      "date": "2026-12-25",
+      "lunarDistance": 42.6931018116,
+      "kilometers": 16418501.528813628,
+      "velocityKmS": 9.6529049383,
+      "diameterMeters": {
+        "min": 55.2783379432,
+        "max": 123.6061213242
+      },
+      "hazardous": false,
+      "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3739257",
+      "source": {
+        "provider": "NASA NeoWs",
+        "mode": "published",
+        "retrievedAt": "2026-12-26T14:40:04.039Z",
+        "date": "2026-12-25",
+        "url": "https://api.nasa.gov/#NeoWs"
+      }
+    },
+    {
+      "id": "3794968",
+      "name": "(2017 YK1)",
+      "date": "2026-12-25",
+      "lunarDistance": 134.0061565816,
+      "kilometers": 51534795.86502273,
+      "velocityKmS": 20.4584831815,
+      "diameterMeters": {
+        "min": 27.8326768072,
+        "max": 62.2357573367
+      },
+      "hazardous": false,
+      "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3794968",
+      "source": {
+        "provider": "NASA NeoWs",
+        "mode": "published",
+        "retrievedAt": "2026-12-26T14:40:04.039Z",
+        "date": "2026-12-25",
+        "url": "https://api.nasa.gov/#NeoWs"
+      }
+    },
+    {
+      "id": "3840893",
+      "name": "(2019 GC6)",
+      "date": "2026-12-25",
+      "lunarDistance": 121.9444645071,
+      "kilometers": 46896226.602963395,
+      "velocityKmS": 6.507625911,
+      "diameterMeters": {
+        "min": 13.3215566698,
+        "max": 29.7879062798
+      },
+      "hazardous": false,
+      "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3840893",
+      "source": {
+        "provider": "NASA NeoWs",
+        "mode": "published",
+        "retrievedAt": "2026-12-26T14:40:04.039Z",
+        "date": "2026-12-25",
+        "url": "https://api.nasa.gov/#NeoWs"
+      }
+    },
+    {
+      "id": "3959221",
+      "name": "(2019 YZ3)",
+      "date": "2026-12-25",
+      "lunarDistance": 22.8487852319,
+      "kilometers": 8786965.559844976,
+      "velocityKmS": 21.976603705,
+      "diameterMeters": {
+        "min": 149.4703242356,
+        "max": 334.2258056097
+      },
+      "hazardous": true,
+      "sourceUrl": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3959221",
+      "source": {
+        "provider": "NASA NeoWs",
+        "mode": "published",
+        "retrievedAt": "2026-12-26T14:40:04.039Z",
+        "date": "2026-12-25",
+        "url": "https://api.nasa.gov/#NeoWs"
+      }
+    }
+  ],
+  "source": {
+    "provider": "NASA NeoWs",
+    "mode": "published",
+    "retrievedAt": "2026-12-26T14:40:04.039Z",
+    "date": "2026-12-25",
+    "url": "https://api.nasa.gov/#NeoWs"
+  }
+}
