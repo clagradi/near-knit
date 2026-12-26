@@ -1,6 +1,6 @@
 # Near Knit
 
-**[Make a swatch](https://clagradi.github.io/near-knit/)** · [Connected run](evidence/flight.json) · [Knitting method](CHART.md) · [CLI](RUN.md)
+**[Make a swatch](https://clagradi.github.io/near-knit/)** · [Watch the 77-second film](https://youtu.be/ozOtyTrEq20) · [Connected run](evidence/flight.json) · [Knitting method](CHART.md) · [CLI](RUN.md)
 
 Five asteroids passed Earth on Christmas Day in the NASA feed we captured. I wanted to know which one would make a good gift for someone learning to knit. And what would happen if I needed a second gift.
 
