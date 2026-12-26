@@ -6,11 +6,14 @@ Five asteroids passed Earth on Christmas Day in the NASA feed we captured. I wan
 
 Near Knit picks the closest visitor you haven't made, draws a hat on it, then works out a chart you can follow from the bottom up. Pick your width, choose how far to carry the yarn and step through the rows. The design includes the date. Size and distance shape the motif. The sweater is a preview of a **flat two-colour swatch**. You'll still need to check gauge and fit if you want to put it on a garment.
 
+[![A postcard of (2019 YZ3) with its own knitted hat](assets/postcard.png)](https://clagradi.github.io/near-knit/)
+
 ## Try it in a minute
 
 1. Keep 25 December, select **Learning** and set the width to 64. Open the chart and compare the direction and catch points on rows 1 and 2.
 2. Opt in to local history, then choose **Made this. Find the next.** The first asteroid stays in your history. The agent explains why it passed over it.
-3. Save the chart as SVG, download stitch instructions as JSON or print. Clear history to reset.
+3. Choose **Make a gift postcard**. Add a name or two, then download an 1800 × 1200 PNG of your own sweater. The names stay on this page and out of the filename.
+4. Save the chart as SVG, download stitch instructions as JSON or print. Clear history to reset.
 
 The web edition runs the actual selection and chart code in your browser. It uses [30 published observations](days.json) from five UTC dates, collected on 26 December 2026. You don't need an account. There are no tracking scripts. History stays on your device if you enable it.
 

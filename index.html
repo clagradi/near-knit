@@ -5,6 +5,13 @@
   <title>Near Knit — cosmic encounters, questionable knitwear</title>
   <meta name="description" content="A personal knitting agent turns a real NASA asteroid approach into a delightfully ridiculous, two-colour knitting swatch. Explore the Christmas 2026 replay.">
   <meta name="theme-color" content="#dfedf1">
+  <meta property="og:title" content="Near Knit | Knit the asteroid that flew by on Christmas">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://clagradi.github.io/near-knit/">
+  <meta property="og:description" content="Five asteroids passed Earth on Christmas Day. Pick a yarn, make a pattern and send someone an illustrated card.">
+  <meta property="og:image" content="https://clagradi.github.io/near-knit/assets/postcard.png">
+  <meta property="og:image:alt" content="Illustrated red jumper carrying the Christmas 2026 asteroid and a festive greeting.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./style.css">
   <link rel="preload" href="./assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <script type="module" src="./app.mjs"></script>
@@ -14,7 +21,6 @@
   <header class="masthead">
     <a class="wordmark" href="#" aria-label="Near Knit home"><svg aria-hidden="true" viewBox="0 0 42 42"><path d="M21 2v38M2 21h38M7 7l28 28M7 35 35 7M15 5l6 6 6-6M5 15l6 6-6 6M15 37l6-6 6 6M37 15l-6 6 6 6"/></svg>Near Knit</a>
     <nav aria-label="Main"><a href="#pattern">The pattern</a><a href="#agent">Meet your agent</a></nav>
-    <span class="masthead-note">Cosmic encounters.<br>Questionable knitwear.</span>
   </header>
   <main>
     <section class="workshop" id="workshop" aria-labelledby="headline">
@@ -25,11 +31,11 @@
         <form id="preferences" class="order-slip">
           <div class="slip-heading"><h2>Make it your kind of ugly.</h2><span aria-hidden="true">♡</span></div>
           <div class="form-pair">
-            <label for="date">An encounter to remember<select id="date" name="date"><option value="2026-12-25">25 December 2026</option></select></label>
-            <label for="skill">Your colourwork practice<select id="skill" name="skill"><option value="beginner">Learning / 3-stitch floats</option><option value="intermediate" selected>Comfortable / 5-stitch floats</option><option value="advanced">Confident / 7-stitch floats</option></select></label>
+            <label for="date">Encounter date<select id="date" name="date"><option value="2026-12-25">25 December 2026</option></select></label>
+            <label for="skill">Colourwork practice<select id="skill" name="skill"><option value="beginner">Learning: 3-stitch floats</option><option value="intermediate" selected>Practised: 5-stitch floats</option><option value="advanced">Confident: 7-stitch floats</option></select></label>
           </div>
           <div class="width-field"><label for="width">Swatch width</label><output id="width-value" for="width">64 stitches</output><input id="width" name="width" type="range" min="40" max="120" step="1" value="64"><span>40 stitches</span><span>120 stitches</span></div>
-          <fieldset class="yarn-field"><legend>Pick your festive yarns</legend><div class="yarn-options"><label class="yarn berry"><input type="radio" name="theme" value="berry" checked><span class="yarn-dot" aria-hidden="true"></span>Berry merry</label><label class="yarn pine"><input type="radio" name="theme" value="pine"><span class="yarn-dot" aria-hidden="true"></span>Pining for you</label><label class="yarn midnight"><input type="radio" name="theme" value="midnight"><span class="yarn-dot" aria-hidden="true"></span>Midnight snack</label></div></fieldset>
+          <fieldset class="yarn-field"><legend>Your yarn colours</legend><div class="yarn-options"><label class="yarn berry"><input type="radio" name="theme" value="berry" checked><span class="yarn-dot" aria-hidden="true"></span>Cranberry</label><label class="yarn pine"><input type="radio" name="theme" value="pine"><span class="yarn-dot" aria-hidden="true"></span>Pine</label><label class="yarn midnight"><input type="radio" name="theme" value="midnight"><span class="yarn-dot" aria-hidden="true"></span>Midnight</label></div></fieldset>
           <button class="primary" type="submit">Find my cosmic knit <span aria-hidden="true">✶</span></button>
           <p class="slip-foot">A flat swatch to knit. A whole sweater to dream about.</p>
         </form>
@@ -41,12 +47,11 @@
         <div class="garment-tag"><span>Astronomically</span><strong>festive.</strong><svg aria-hidden="true" viewBox="0 0 88 38"><path d="M1 4q33 40 77 19m-11-3 13 3-6 10"/></svg></div>
         <div id="sweater" class="sweater-art" aria-busy="true"><div class="loading-knit">Warming up the needles…</div></div>
         <div class="asteroid-ticket"><span class="ticket-star" aria-hidden="true">✶</span><div><span class="ticket-label">This one's a real near-Earth visitor</span><strong id="asteroid-name">Christmas, with a cosmic twist.</strong><span id="asteroid-detail">Reading the published NASA observations.</span></div></div>
-        <p class="display-note">Two colours. One space rock. Absolutely no subtlety.</p>
+        <button id="open-gift" class="gift-trigger" type="button" disabled><span aria-hidden="true">♡</span> Make a gift postcard</button>
       </div>
     </section>
-    <div class="ribbon" aria-hidden="true"><span>From outer space to your needles</span><span>✶</span><span>From outer space to your needles</span><span>✶</span><span>From outer space to your needles</span></div>
     <section class="pattern-section" id="pattern" aria-labelledby="pattern-heading">
-      <div class="section-heading"><div><p class="small-note">Your next small obsession</p><h2 id="pattern-heading">Rock the swatch.</h2></div><p>The sweater is a little fantasy. This chart is the real thing: two-colour stranded stockinette, worked flat.</p></div>
+      <div class="section-heading"><div><h2 id="pattern-heading">Rock the swatch.</h2></div><p>A two-colour chart to work flat in stranded stockinette. The sweater is an illustration, not a garment pattern.</p></div>
       <div id="pattern-content" hidden>
         <div class="pattern-layout">
           <div class="chart-paper">
@@ -60,19 +65,23 @@
             <p id="row-catches" class="catch-copy"></p><p id="row-stitches" class="stitch-sequence"></p>
             <details><summary>Before you cast on</summary><ol id="instructions"></ol><p>Learning colourwork? Practise stranded purl rows and catching floats first. A shorter float plan adds catches; it does not certify beginner suitability.</p></details>
             <div class="download-actions"><button id="download-chart" type="button">Chart SVG</button><button id="download-matrix" type="button">Stitch JSON</button><button id="download-sweater" type="button">Sweater SVG</button><button id="print-pattern" type="button">Print pattern</button></div>
-            <p class="export-note">Yours to keep. No account, no checkout, no yarn mysteriously added to a basket.</p>
+            <p class="export-note">Save the chart or print the full row and catch plan.</p>
           </aside>
         </div>
         <div class="made-slip"><div><h3>Finished this visitor?</h3><p>Remember made asteroids on this device so your agent can pick the next unused one.</p><label class="remember-label"><input id="remember" type="checkbox">Save my made history on this device</label><p id="history-note" class="history-note">Nothing is saved until you opt in.</p></div><div class="made-actions"><button id="made-next" class="primary" type="button" disabled>Made this. Find the next.</button><button id="clear-history" type="button" class="text-button">Clear made history</button></div></div>
       </div>
     </section>
     <section id="agent" class="agent-section" aria-labelledby="agent-heading">
-      <div class="agent-intro"><span class="agent-flower" aria-hidden="true">✳</span><p class="small-note">A small agent with big sweater energy</p><h2 id="agent-heading">A little science.<br>A lot of stitches.</h2><p>The agent checks the saved observations for your day. If you have marked an asteroid as made, it looks for the next closest one. Here’s how its measurements shape your stitches.</p><p class="data-note" id="source-note">Loading the published observation receipt…</p><div class="proof-links"><a href="./evidence/flight.json">Read the flight proof</a><a href="https://github.com/clagradi/near-knit">Live CLI on GitHub</a></div><p class="cli-note">This window replays published data. The CLI can make a fresh request through an authorized NASA connector.</p></div>
+      <div class="agent-intro"><span class="agent-flower" aria-hidden="true">✳</span><h2 id="agent-heading">A little science.<br>A lot of stitches.</h2><p>The agent checks the saved observations for your day. If you have marked an asteroid as made, it looks for the next closest one. Here’s how its measurements shape your stitches.</p><p class="data-note" id="source-note">Loading the published observation receipt…</p><div class="proof-links"><a href="./evidence/flight.json">Read the flight proof</a><a href="https://github.com/clagradi/near-knit">Live CLI on GitHub</a></div><p class="cli-note">This window replays published data. The CLI can make a fresh request through an authorized NASA connector.</p></div>
       <div class="agent-receipt"><div class="receipt-top"><h3>How your visitor became wool</h3><span aria-hidden="true">✂</span></div><dl id="mapping"><dt>First, the sky</dt><dd>Your measurements will appear here.</dd></dl><details id="queue-details"><summary>See the visitor queue</summary><p>Smallest lunar distance first; made IDs are skipped only when you opt in.</p><ol id="queue"></ol></details><details><summary>Read the agent's working notes</summary><ol id="audit"></ol></details></div>
     </section>
     <section id="print-sheet" aria-label="Printable knitting pattern"></section>
   </main>
-  <footer><a class="footer-brand" href="#">Near Knit</a><p>For the love of space, stitches &amp; spectacularly bad taste.</p><a href="./assets/pattern-method.txt">Pattern method</a><button type="button" id="reset-workshop" class="text-button">Reset workshop</button><span>NASA NeoWs data. Original two-colour chart.</span></footer>
+  <footer><a class="footer-brand" href="#">Near Knit</a><p>A Christmas encounter, kept in stitches.</p><a href="./assets/pattern-method.txt">Pattern method</a><button type="button" id="reset-workshop" class="text-button">Reset workshop</button><span>NASA NeoWs data. Original two-colour chart.</span></footer>
+  <dialog id="gift-dialog" class="gift-dialog" aria-labelledby="gift-heading" aria-describedby="gift-privacy">
+    <div class="gift-heading"><div><p>A keepsake from your chosen encounter</p><h2 id="gift-heading">A little space mail.</h2></div><button id="close-gift" class="close-gift" type="button" aria-label="Close postcard">×</button></div>
+    <div class="gift-layout"><div id="gift-preview" class="gift-preview" aria-label="Your illustrated postcard preview"></div><form id="gift-form" class="gift-form"><p id="gift-encounter"></p><label for="gift-to">To <span>(optional)</span><input id="gift-to" name="to" maxlength="80" placeholder="Alex" autocomplete="off"></label><label for="gift-from">From <span>(optional)</span><input id="gift-from" name="from" maxlength="80" placeholder="Your name" autocomplete="off"></label><p id="gift-privacy">Names stay on this page. The PNG is yours to send.</p><button class="primary" id="download-gift" type="submit">Download postcard PNG</button><p class="gift-size">1800 × 1200 px. Ready to share or print.</p><button id="clear-gift-names" class="text-button" type="button">Clear names</button><p id="gift-status" role="status" aria-live="polite"></p></form></div>
+  </dialog>
   <noscript><p class="noscript">This interactive workshop needs JavaScript. You can still read the <a href="./assets/pattern-method.txt">pattern method</a> and <a href="./christmas.json">published NASA data</a>.</p></noscript>
 </body>
 </html>

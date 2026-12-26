@@ -2,6 +2,7 @@ import { runAgent } from './agent.mjs';
 import { createPublishedProvider } from './nasa.mjs';
 import { createPattern } from './pattern.mjs';
 import { renderSweater } from './textile.mjs';
+import { createGiftCard, renderGiftPng } from './gift.mjs';
 
 const $ = id => document.getElementById(id);
 const HISTORY_KEY = 'near-knit-made-v1';
@@ -81,7 +82,7 @@ function mappingReceipt() {
   if(!state.pattern) return;
   const selected=state.result.selected, m=state.pattern.mapping;
   const entries = [
-    ['The closest unused visitor',`${selected.name} passed Earth on ${formatDate(selected.date)} UTC, ${number(selected.lunarDistance,2)} lunar distances away. That is ${number(selected.kilometers,0)} km, not a close call.`],
+    ['The closest unused visitor',`NASA lists an Earth approach for ${selected.name} on ${formatDate(selected.date)} UTC, ${number(selected.lunarDistance,2)} lunar distances away. That is ${number(selected.kilometers,0)} km, not a close call.`],
     ['Diameter becomes a little face',`NASA estimates ${number(selected.diameterMeters.min,0)}–${number(selected.diameterMeters.max,0)} metres. The midpoint sets a ${m.radiusStitches}-stitch radius, capped to fit your swatch.`],
     ['Distance leaves a trail',`${number(m.lunarDistance,2)} lunar distances becomes ${m.trailCount} wake streaks. Closer approaches get more streaks; this is playful mapping, not an orbit diagram.`],
     ['An identity in every crater',`Object ${selected.id} and ${selected.date} seed the craters and rough outline. The date is knitted into the lower band. Same choices, same chart.`],
@@ -107,6 +108,7 @@ function renderPattern() {
   $('sweater').innerHTML=renderSweater(state.pattern,state.theme);
   $('sweater').setAttribute('aria-busy','false');
   $('pattern-content').hidden=false;
+  $('open-gift').disabled=false;
   $('asteroid-name').textContent=selected.name;
   $('asteroid-detail').textContent=`${formatDate(selected.date)} UTC / ${number(selected.lunarDistance,2)} lunar distances`;
   $('chart-caption').textContent=`${state.pattern.width} stitches × ${state.pattern.height} rows / two colours`;
@@ -132,6 +134,7 @@ async function generate() {
     $('status').textContent=`Ready: ${result.selected.name}. Closest unused visitor for ${formatDate(result.selected.date)} UTC. Published-data replay.`;
   } else {
     state.pattern=null;
+    $('open-gift').disabled=true;
     $('pattern-content').hidden=true;
     $('sweater').replaceChildren(node('p',result.reason==='ALREADY_MADE'?'Every visitor in this window has been knitted.':'No visitor on the needles yet.','loading-knit'));
     $('sweater').setAttribute('aria-busy','false');
@@ -186,6 +189,30 @@ $('download-chart').addEventListener('click',()=>{if(state.pattern)download(char
 $('download-sweater').addEventListener('click',()=>{if(state.pattern)download(renderSweater(state.pattern,state.theme),`near-knit-${state.result.selected.id}-sweater.svg`,'image/svg+xml');});
 $('download-matrix').addEventListener('click',()=>{if(state.pattern)download(JSON.stringify({version:1,source:state.result.selected.source,selected:state.result.selected,palette:COLORS[state.theme],width:state.pattern.width,height:state.pattern.height,matrix:state.pattern.matrix,mapping:state.pattern.mapping,rows:state.pattern.rows,warnings:state.pattern.warnings},null,2),`near-knit-${state.result.selected.id}-stitches.json`,'application/json');});
 $('print-pattern').addEventListener('click',printPattern);
+
+function giftOptions(){return {theme:state.theme,to:$('gift-to').value,from:$('gift-from').value};}
+function previewGift(){
+  if(!state.pattern)return;
+  const card=createGiftCard(state.pattern,state.result.selected,giftOptions());
+  $('gift-preview').innerHTML=card.svg;
+  $('gift-encounter').textContent=`${state.result.selected.name} / ${formatDate(state.result.selected.date)} UTC`;
+  $('gift-status').textContent='';
+}
+$('open-gift').addEventListener('click',()=>{if(!state.pattern)return;previewGift();$('gift-dialog').showModal();});
+$('close-gift').addEventListener('click',()=>{$('gift-dialog').close();});
+$('gift-to').addEventListener('input',previewGift);$('gift-from').addEventListener('input',previewGift);
+$('clear-gift-names').addEventListener('click',()=>{$('gift-to').value='';$('gift-from').value='';previewGift();$('gift-to').focus();});
+$('gift-form').addEventListener('submit',async event=>{
+  event.preventDefault();if(!state.pattern)return;
+  $('download-gift').disabled=true;$('gift-status').textContent='Preparing your postcard…';
+  try{
+    const result=await renderGiftPng(state.pattern,state.result.selected,giftOptions());
+    const url=URL.createObjectURL(result.blob);const anchor=node('a');anchor.href=url;anchor.download=result.filename;anchor.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    $('gift-status').textContent='Your postcard PNG is ready. Save it, then send it your way.';
+  }catch(error){$('gift-status').textContent=error instanceof Error?error.message:'The postcard could not be prepared. Please try again.';}
+  finally{$('download-gift').disabled=false;}
+});
 
 async function loadJSON(file){const response=await fetch(file);if(!response.ok)throw new Error('Published file unavailable');return response.json();}
 async function init(){
