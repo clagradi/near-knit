@@ -1,0 +1,172 @@
+/* The two halves of the guide are a knitted sample and a paper counter. */
+@media screen {
+  .workshop-actions,.loose-end{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 24px}
+  .workshop-actions{margin-top:19px}
+  .workshop-actions .gift-trigger{margin:0}
+  .gift-trigger svg{width:20px;height:20px;color:var(--red)}
+  .loose-end{background:var(--yellow);padding:10px 5%;font-size:13px;font-weight:650;line-height:1.55}
+  .loose-end button,#copy-pattern,#clear-gift-names{font-size:12px;min-height:40px}
+  #saved-work{background:var(--fir);color:var(--paper)}
+  #saved-work button{color:inherit}
+  #saved-work button:focus-visible{outline-color:var(--yellow)}
+  #copy-pattern{margin-right:20px;font-weight:650}
+  .knitting-notes #open-guide{max-width:380px;min-height:52px;font-size:15px}
+  .knitting-notes .guide-lead{margin:10px 0 20px;max-width:310px;line-height:1.55;color:var(--muted)}
+  .row-controls>button{width:48px;height:48px}
+  .row-controls input{height:44px;font-size:16px}
+  .row-controls{align-items:flex-end}
+  .chart-scroll.is-enlarged{max-height:min(480px,48dvh);overscroll-behavior:contain}
+  .chart-scroll.is-enlarged svg{min-width:max(960px, var(--full-chart,0px))}
+  .gauge{border-top:1px solid #123f362b;padding:0 18px;font-size:13px;line-height:1.55}
+  .gauge summary{padding:16px 0;cursor:pointer;font-weight:700}
+  .gauge p{max-width:50ch}
+  .gauge-inputs{display:flex;gap:18px}
+  .gauge label{display:block;font-size:12px;font-weight:650}
+  .gauge input{display:block;height:44px;margin:6px 0 0;padding:6px;font-size:16px;background:var(--paper);width:100%;max-width:105px;color:var(--fir);border:1px solid #123f3659}
+  #gauge-preview svg{display:block;width:100%;height:auto;max-height:380px}
+  #gauge-size{font-weight:650;font-size:15px;margin-bottom:6px}
+  html:has(dialog[open]){overflow:hidden;scroll-behavior:auto}
+  #guide{width:min(1040px,96%);max-width:100%;max-height:96dvh;background:var(--paper);color:var(--fir);border:0;padding:0;overscroll-behavior:contain;box-shadow:0 24px 80px #0929204d}
+  #guide::backdrop{background:#082622bc;backdrop-filter:blur(6px)}
+  .guide-spread{display:grid;grid-template-columns:45fr 55fr;grid-template-areas:"piece head" "piece pane" "piece buttons" "piece manage";align-items:stretch}
+  .guide-header,.guide-pane,.guide-buttons,.guide-manage{padding-inline:clamp(24px,3vw,42px);min-width:0}
+  .guide-header{grid-area:head;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;border-bottom:1px solid #123f362b}
+  .guide-header h2{margin:0;font:650 21px/1.1 Public,Arial,sans-serif;letter-spacing:-.7px}
+  #close-guide{border:0;background:transparent;font-size:32px;font-weight:350;width:48px;height:48px;line-height:1;margin-right:-10px}
+  .guide-piece{grid-area:piece;color:var(--ice);background:var(--fir);display:flex;flex-direction:column;justify-content:space-between;padding:34px 22px 40px;min-width:0;gap:12px;position:relative;overflow:hidden}
+  .guide-piece:before,.guide-piece:after{content:"✳";position:absolute;color:var(--yellow);top:9%;left:10%;font:44px/1 Georgia,serif;transform:rotate(12deg)}
+  .guide-piece:after{content:"✶";top:unset;left:unset;right:9%;bottom:10%;color:var(--pink);font-size:30px}
+  .guide-piece p{text-align:center;font-size:13px;line-height:1.45;margin:0}
+  .guide-piece svg{display:block;width:100%;height:auto;max-height:395px;transform:rotate(-3deg);filter:drop-shadow(5px 9px 13px #001c19aa)}
+  #guide-visitor{font-weight:660}
+  .guide-pane{grid-area:pane;display:flex;flex-direction:column;justify-content:center;padding-block:21px 13px}
+  .guide-pane p{margin:0}
+  .line-select{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .line-select label{font-size:18px;font-weight:700;letter-spacing:-.35px;display:flex;gap:10px;align-items:center}
+  .line-select input{-moz-appearance:textfield;appearance:textfield;background:white;border:1px solid #123f3659;color:var(--fir);text-align:center;height:45px;font-size:20px;padding:4px 2px;width:62px;border-radius:0;font-variant-numeric:tabular-nums}
+  .line-select input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .line-select button{background:transparent;border:1px solid #123f364c;width:46px;height:46px;font-size:22px}
+  .line-select button:hover:not(:disabled),#guide-prev:hover:not(:disabled){background:var(--yellow)}
+  #guide-side{color:var(--muted);font-size:14px;line-height:1.4;margin:22px 0 8px}
+  .knit-prompt{display:flex;align-items:center;gap:9px;min-height:58px;margin:0 0 6px}
+  #guide-wool svg,.star-finish{width:48px;display:block;font:50px/1 Georgia,serif;color:var(--red)}
+  .knit-prompt strong{font:670 clamp(25px,3vw,38px)/1.07 Public,Arial,sans-serif;letter-spacing:-1.35px;text-wrap:balance}
+  #guide-count{font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+  #guide-strip{overflow:hidden;margin:12px 0 14px}
+  #guide-strip svg{display:block;width:100%;height:auto;max-height:110px}
+  #guide-tip{display:flex;align-items:center;line-height:1.44;font-size:15px;min-height:64px;border-left:3px solid #123f3644;padding:8px 0 8px 14px}
+  #guide-tip.is-catch{border-color:var(--red);font-weight:610;background:#f9d36350;padding-right:10px}
+  #guide-next-up{font-size:13px;color:var(--muted);line-height:1.45;margin-top:12px}
+  .guide-buttons{grid-area:buttons;display:flex;align-items:stretch;gap:12px;background:var(--paper)}
+  .guide-buttons button{font-weight:670;min-height:59px;touch-action:manipulation}
+  #guide-prev{font-size:15px;white-space:nowrap;min-width:95px;border:1px solid #123f364c;background:none}
+  #guide-next{font-size:16px;justify-content:center;line-height:1.3}
+  .guide-manage{grid-area:manage;padding-block:13px 23px;font-size:13px}
+  .guide-manage label{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:40px;font-weight:610}
+  .guide-manage input{width:20px;height:20px;accent-color:var(--fir);margin:0}
+  .guide-manage p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+  #replace-mark{display:flex;gap:10px;margin-top:8px}
+  #replace-mark button{background:white;border:1px solid #123f364c;font-size:13px;min-height:44px}
+  #guide-confirm{font-weight:700}
+  .all-knit #guide-tip{margin:16px 0 4px;background:none;border-color:var(--fir);font-weight:450}
+  @media(min-width:701px) and (max-height:860px) {
+    .masthead{padding-block:20px}
+    .workshop{padding-block:30px 35px}
+    .window-display{margin-top:-17px}
+    .sweater-art{min-height:0}
+    .sweater-art svg{max-height:min(60vh,570px)}
+    .workshop-actions{margin-top:15px}
+    .intro{max-width:480px;margin-bottom:20px;font-size:14px}
+    h1{margin-bottom:15px}
+    .edition{margin-bottom:10px}
+    .garment-tag{right:1%!important}
+    .guide-header{padding-block:5px}
+    .guide-pane{padding-block:15px 11px}
+    #guide-side{margin-top:14px}
+    #guide-strip{margin-block:8px 10px}
+    #guide-strip svg{max-height:97px}
+    .guide-manage{padding-block:9px 14px}
+  }
+  @media(max-width:850px) {
+    .guide-spread{grid-template-columns:38fr 62fr}
+    .guide-piece{padding-inline:12px}
+    .guide-piece p{font-size:12px}
+    .workshop-actions{gap:4px 14px}
+    .gift-trigger{font-size:12px}
+  }
+  @media(max-width:700px) {
+    .workshop{padding-top:21px}
+    .workshop h1{margin-bottom:13px}
+    .workshop .edition{margin-bottom:11px}
+    .intro{max-width:380px}
+    .sweater-art svg{max-height:min(82vw,41dvh)}
+    .window-display{margin-top:10px}
+    .workshop-actions{margin-top:15px;gap:4px 18px}
+    .workshop-actions .gift-trigger{font-size:13px;gap:5px}
+    .loose-end>span{width:100%;text-align:center}
+    .chart-scroll.is-enlarged{max-height:min(310px,36dvh)}
+    .knitting-notes{margin-top:19px}
+    .knitting-notes #open-guide{max-width:none}
+    .row-controls{justify-content:space-between}
+    #guide{width:100%;height:100dvh;max-height:100dvh}
+    .guide-spread{min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "pane" "piece" "buttons" "manage";grid-template-rows:auto 1fr auto auto auto;align-content:stretch}
+    .guide-piece{flex-direction:row;align-items:center;justify-content:start;padding:5px 6%;gap:0 12px;display:grid;grid-template-columns:84px 1fr;grid-template-areas:"drawing name" "drawing info";margin-block:0}
+    .guide-piece p{text-align:left}
+    .guide-piece:before,.guide-piece:after{content:none}
+    #guide-fabric{grid-area:drawing}
+    #guide-visitor{grid-area:name;align-self:end}
+    #guide-overview{grid-area:info;align-self:start;margin-top:4px}
+    .guide-piece svg{height:72px;max-width:88px;transform:none}
+    .guide-header,.guide-pane,.guide-buttons,.guide-manage{padding-inline:6%}
+    .guide-header{padding-block:3px}
+    .guide-header h2{font-size:19px}
+    .guide-pane{padding-block:16px}
+    .knit-prompt strong{font-size:clamp(24px,7vw,34px);letter-spacing:-1px}
+    .knit-prompt{min-height:44px;margin-bottom:6px;gap:6px}
+    #guide-wool svg,.star-finish{width:40px}
+    #guide-side,#guide-count{font-size:14px}
+    #guide-side{margin-block:18px 5px}
+    #guide-tip{font-size:15px;min-height:67px;padding-block:6px}
+    #guide-next-up{font-size:13px;margin-top:10px}
+    .guide-buttons{position:sticky;bottom:0;padding-block:13px 7px;gap:8px;z-index:1}
+    .guide-buttons button{min-height:57px}
+    #guide-next{font-size:15px;padding-inline:8px}
+    #guide-prev{min-width:64px;font-size:19px}
+    #guide-prev span{display:none}
+    .guide-manage{padding-block:2px max(16px,env(safe-area-inset-bottom))}
+    .guide-manage p{font-size:11px}
+    .all-knit .guide-piece svg{height:104px}
+  }
+  @media(max-width:360px) {
+    .workshop-actions{gap:4px 10px}
+    .workshop-actions .gift-trigger{font-size:12px}
+    .guide-spread>*{padding-inline:5%}
+    .guide-piece{grid-template-columns:66px 1fr}
+    .guide-header h2{font-size:18px}
+    #guide-wool svg{width:33px}
+    #guide-next{font-size:14px}
+    .knit-prompt strong{font-size:23px}
+  }
+  @media(max-height:695px) {
+    .guide-pane{padding-block:7px}
+    #guide-side{margin-block:8px 3px;font-size:13px}
+    #guide-strip{margin-block:6px}
+    #guide-strip svg{max-height:78px}
+    .knit-prompt{min-height:35px}
+    #guide-tip{font-size:14px;min-height:54px}
+    .guide-buttons{position:sticky;bottom:0;padding-block:7px}
+    .guide-buttons button{min-height:50px}
+    .guide-manage{padding-block:1px 9px}
+    .guide-piece svg{max-height:42dvh}
+    .line-select button,.line-select input{height:44px}
+    .guide-header{padding-block:0}
+  }
+  @media(max-width:700px) and (max-height:665px) {
+    .guide-piece{display:none}
+    #guide-next-up{margin-top:6px}
+    #guide-verb{font-size:23px}
+    #guide-wool svg{width:32px}
+    .guide-spread{grid-template-areas:"head" "pane" "buttons" "manage";grid-template-rows:auto 1fr auto auto}
+  }
+}
+@media print{.loose-end,#guide{display:none!important}}

@@ -13,6 +13,8 @@
   <meta property="og:image:alt" content="Illustrated red jumper carrying the Christmas 2026 asteroid and a festive greeting.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./workbench.css">
+  <link rel="stylesheet" href="./sky.css">
   <link rel="preload" href="./assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -23,11 +25,13 @@
     <nav aria-label="Main"><a href="#pattern">The pattern</a><a href="#agent">Meet your agent</a></nav>
   </header>
   <main>
+    <div class="loose-end" id="incoming" hidden><span id="incoming-label" role="status"></span><button type="button" class="text-button" id="leave-link">Back to my workshop</button></div>
+    <div class="loose-end" id="saved-work" hidden><span id="saved-name"></span><button type="button" id="resume-guide" class="text-button">Pick up here</button><button type="button" id="forget-guide" class="text-button">Remove bookmark</button></div>
     <section class="workshop" id="workshop" aria-labelledby="headline">
       <div class="workshop-copy">
-        <p class="edition"><span aria-hidden="true">✶</span> The Christmas replay / 2026</p>
+        <p class="edition"><span aria-hidden="true">✶</span> The Christmas replay / NASA NeoWs</p>
         <h1 id="headline">A close encounter<br>of the knitted kind.</h1>
-        <p class="intro">Pick a date. We’ll find the closest asteroid in the NASA feed and stitch its visit into a two-colour pattern you can knit.</p>
+        <p class="intro" id="pitch">Choose a winter night. Knit its closest asteroid, or send someone the pattern on a Christmas card.</p>
         <form id="preferences" class="order-slip">
           <div class="slip-heading"><h2>Make it your kind of ugly.</h2><span aria-hidden="true">♡</span></div>
           <div class="form-pair">
@@ -36,7 +40,7 @@
           </div>
           <div class="width-field"><label for="width">Swatch width</label><output id="width-value" for="width">64 stitches</output><input id="width" name="width" type="range" min="40" max="120" step="1" value="64"><span>40 stitches</span><span>120 stitches</span></div>
           <fieldset class="yarn-field"><legend>Your yarn colours</legend><div class="yarn-options"><label class="yarn berry"><input type="radio" name="theme" value="berry" checked><span class="yarn-dot" aria-hidden="true"></span>Cranberry</label><label class="yarn pine"><input type="radio" name="theme" value="pine"><span class="yarn-dot" aria-hidden="true"></span>Pine</label><label class="yarn midnight"><input type="radio" name="theme" value="midnight"><span class="yarn-dot" aria-hidden="true"></span>Midnight</label></div></fieldset>
-          <button class="primary" type="submit">Find my cosmic knit <span aria-hidden="true">✶</span></button>
+          <button class="primary" type="submit">See my pattern <span aria-hidden="true">↓</span></button>
           <p class="slip-foot">A flat swatch to knit. A whole sweater to dream about.</p>
         </form>
         <p id="status" class="status" role="status" aria-live="polite">Opening the Christmas workshop…</p>
@@ -46,29 +50,41 @@
         <div class="window-star star-one" aria-hidden="true">✳</div><div class="window-star star-two" aria-hidden="true">✶</div>
         <div class="garment-tag"><span>Astronomically</span><strong>festive.</strong><svg aria-hidden="true" viewBox="0 0 88 38"><path d="M1 4q33 40 77 19m-11-3 13 3-6 10"/></svg></div>
         <div id="sweater" class="sweater-art" aria-busy="true"><div class="loading-knit">Warming up the needles…</div></div>
-        <div class="asteroid-ticket"><span class="ticket-star" aria-hidden="true">✶</span><div><span class="ticket-label">This one's a real near-Earth visitor</span><strong id="asteroid-name">Christmas, with a cosmic twist.</strong><span id="asteroid-detail">Reading the published NASA observations.</span></div></div>
-        <button id="open-gift" class="gift-trigger" type="button" disabled><span aria-hidden="true">♡</span> Make a gift postcard</button>
+        <button id="sky-ticket" type="button" class="asteroid-ticket" disabled aria-haspopup="dialog"><span class="ticket-star" aria-hidden="true">✶</span><span><span class="ticket-label">Open the flight log <span aria-hidden="true">↗</span></span><strong id="asteroid-name">Christmas, with a cosmic twist.</strong><span id="asteroid-detail">Reading the published NASA observations.</span></span></button>
+        <div class="workshop-actions">
+          <button id="open-gift" class="gift-trigger" type="button" disabled><span aria-hidden="true">♡</span> Make a gift postcard</button>
+          <button id="knit-now" class="gift-trigger" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="4" cy="4" r="2"/><circle cx="20" cy="4" r="2"/><path d="M5.5 5.5 21 21M18.5 5.5 3 21"/></svg> Knit along</button>
+        </div>
       </div>
     </section>
     <section class="pattern-section" id="pattern" aria-labelledby="pattern-heading">
-      <div class="section-heading"><div><h2 id="pattern-heading">Rock the swatch.</h2></div><p>A two-colour chart to work flat in stranded stockinette. The sweater is an illustration, not a garment pattern.</p></div>
+      <div class="section-heading"><div><h2 id="pattern-heading" tabindex="-1">Rock the swatch.</h2></div><p>A two-colour chart to work flat in stranded stockinette. The sweater is an illustration, not a garment pattern.</p></div>
       <div id="pattern-content" hidden>
         <div class="pattern-layout">
           <div class="chart-paper">
             <div class="paper-title"><strong id="chart-caption">Your encounter, stitch by stitch.</strong><label class="zoom-label"><input id="zoom-chart" type="checkbox">Enlarge chart</label></div>
-            <div id="chart-scroll" class="chart-scroll" tabindex="0" role="region" aria-label="Knitting chart. Scroll horizontally when enlarged."><div id="chart"></div></div>
+            <div id="chart-scroll" class="chart-scroll" tabindex="0" role="region" aria-label="Knitting chart. Scroll to explore when enlarged."><div id="chart"></div></div>
             <div class="chart-key"><span><i class="key-ground"></i>0 / ground</span><span><i class="key-contrast"></i>1 / contrast</span><span>View from the right side. Start at the bottom right.</span></div>
+            <details class="gauge" id="gauge">
+              <summary>How big will it knit up?</summary>
+              <p>Count a washed sample over 10 cm each way. Change these example counts to yours to see the shape of the fabric.</p>
+              <div class="gauge-inputs"><label for="gauge-stitches">Stitches / 10 cm<input id="gauge-stitches" type="number" step="any" min="4" max="120" value="22" inputmode="decimal"></label>
+              <label for="gauge-rows">Rows / 10 cm<input id="gauge-rows" type="number" step="any" min="4" max="120" value="29" inputmode="decimal"></label></div>
+              <div id="gauge-preview"></div><p id="gauge-size" role="status"></p><p>Estimate for the chart alone. Add your own border separately.</p>
+            </details>
           </div>
           <aside class="knitting-notes" aria-label="Knitting instructions">
             <p class="note-kicker">On the needles</p><h3 id="row-title">Row 1</h3><p id="row-action"></p>
             <div class="row-controls"><button id="row-prev" type="button" aria-label="Previous knitting row">−</button><label for="row-number">Working row<input id="row-number" type="number" min="1" value="1"></label><button id="row-next" type="button" aria-label="Next knitting row">+</button></div>
+            <button type="button" id="open-guide" class="primary">Follow the yarn <span aria-hidden="true">→</span></button>
+            <p class="guide-lead">One group at a time, with a reminder at each catch.</p>
             <p id="row-catches" class="catch-copy"></p><p id="row-stitches" class="stitch-sequence"></p>
             <details><summary>Before you cast on</summary><ol id="instructions"></ol><p>Learning colourwork? Practise stranded purl rows and catching floats first. A shorter float plan adds catches; it does not certify beginner suitability.</p></details>
             <div class="download-actions"><button id="download-chart" type="button">Chart SVG</button><button id="download-matrix" type="button">Stitch JSON</button><button id="download-sweater" type="button">Sweater SVG</button><button id="print-pattern" type="button">Print pattern</button></div>
             <p class="export-note">Save the chart or print the full row and catch plan.</p>
           </aside>
         </div>
-        <div class="made-slip"><div><h3>Finished this visitor?</h3><p>Remember made asteroids on this device so your agent can pick the next unused one.</p><label class="remember-label"><input id="remember" type="checkbox">Save my made history on this device</label><p id="history-note" class="history-note">Nothing is saved until you opt in.</p></div><div class="made-actions"><button id="made-next" class="primary" type="button" disabled>Made this. Find the next.</button><button id="clear-history" type="button" class="text-button">Clear made history</button></div></div>
+        <div class="made-slip"><div><h3>Finished this visitor?</h3><p>Remember made asteroids on this device so your agent can pick the next unused one.</p><label class="remember-label"><input id="remember" type="checkbox">Save my made history on this device</label><p id="history-note" class="history-note">No made history is saved until you opt in.</p></div><div class="made-actions"><button id="made-next" class="primary" type="button" disabled>Made this. Find the next.</button><button id="clear-history" type="button" class="text-button">Clear made history</button></div></div>
       </div>
     </section>
     <section id="agent" class="agent-section" aria-labelledby="agent-heading">
@@ -80,7 +96,69 @@
   <footer><a class="footer-brand" href="#">Near Knit</a><p>A Christmas encounter, kept in stitches.</p><a href="./assets/pattern-method.txt">Pattern method</a><button type="button" id="reset-workshop" class="text-button">Reset workshop</button><span>NASA NeoWs data. Original two-colour chart.</span></footer>
   <dialog id="gift-dialog" class="gift-dialog" aria-labelledby="gift-heading" aria-describedby="gift-privacy">
     <div class="gift-heading"><div><p>A keepsake from your chosen encounter</p><h2 id="gift-heading">A little space mail.</h2></div><button id="close-gift" class="close-gift" type="button" aria-label="Close postcard">×</button></div>
-    <div class="gift-layout"><div id="gift-preview" class="gift-preview" aria-label="Your illustrated postcard preview"></div><form id="gift-form" class="gift-form"><p id="gift-encounter"></p><label for="gift-to">To <span>(optional)</span><input id="gift-to" name="to" maxlength="80" placeholder="Alex" autocomplete="off"></label><label for="gift-from">From <span>(optional)</span><input id="gift-from" name="from" maxlength="80" placeholder="Your name" autocomplete="off"></label><p id="gift-privacy">Names stay on this page. The PNG is yours to send.</p><button class="primary" id="download-gift" type="submit">Download postcard PNG</button><p class="gift-size">1800 × 1200 px. Ready to share or print.</p><button id="clear-gift-names" class="text-button" type="button">Clear names</button><p id="gift-status" role="status" aria-live="polite"></p></form></div>
+    <div class="gift-layout"><div id="gift-preview" class="gift-preview" aria-label="Your illustrated postcard preview"></div><form id="gift-form" class="gift-form"><p id="gift-encounter"></p><label for="gift-to">To <span>(optional)</span><input id="gift-to" name="to" maxlength="80" placeholder="Alex" autocomplete="off"></label><label for="gift-from">From <span>(optional)</span><input id="gift-from" name="from" maxlength="80" placeholder="Your name" autocomplete="off"></label><p id="gift-privacy">The QR opens this exact pattern. Only the image carries your names.</p><button class="primary" id="download-gift" type="submit">Download postcard PNG</button><p class="gift-size">1800 × 1200 px. Ready to share or print.</p><button id="copy-pattern" type="button" class="text-button">Copy pattern link</button><input id="pattern-link" readonly hidden aria-label="Pattern link to copy"><button id="clear-gift-names" class="text-button" type="button">Clear names</button><p id="gift-status" role="status" aria-live="polite"></p></form></div>
+  </dialog>
+  <dialog id="sky" aria-labelledby="sky-title">
+    <header class="sky-head"><div>
+      <p>Flight log / Fly Sprites × NASA NeoWs</p>
+      <h2 id="sky-title">Earth to yarn.</h2>
+    </div><button type="button" id="sky-close" aria-label="Close flight log">×</button></header>
+    <div class="sky-layout">
+      <section class="sky-queue" aria-label="Visitor distances">
+        <div><h3 id="sky-date"></h3><p>Distance from Earth in multiples of the Earth–Moon distance. Pick a visitor to try its pattern.</p></div>
+        <div id="sky-list"></div>
+        <p id="sky-proof"></p>
+        <a href="./evidence/flight.json" target="_blank" rel="noopener">View the Christmas run <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="sky-specimen" aria-label="Visitor preview">
+        <div class="sky-motif" id="sky-motif"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="sky-name"></h3>
+          <dl class="sky-key">
+            <dt>Diameter</dt><dd id="sky-face"></dd>
+            <dt>Distance</dt><dd id="sky-trails"></dd>
+          </dl>
+        </div>
+        <button type="button" class="primary" id="sky-pick">Take this pattern</button>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-spread">
+      <header class="guide-header">
+        <h2 id="guide-title">Follow the yarn</h2>
+        <button id="close-guide" aria-label="Close knitting guide" type="button">×</button>
+      </header>
+      <section class="guide-piece" aria-label="Where you are on the swatch">
+        <p id="guide-visitor"></p>
+        <div id="guide-fabric"></div>
+        <p id="guide-overview"></p>
+      </section>
+      <section class="guide-pane" aria-label="Current knitting step">
+        <div class="line-select">
+          <button id="guide-back" aria-label="Go to start of previous row" type="button">−</button>
+          <label for="guide-row">Row <input id="guide-row" type="number" min="1" value="1" inputmode="numeric"><span id="guide-total"></span></label>
+          <button id="guide-ahead" aria-label="Go to start of next row" type="button">+</button>
+        </div>
+        <div class="guide-live" aria-live="polite" aria-atomic="true">
+          <p id="guide-side"></p>
+          <div class="knit-prompt"><span id="guide-wool"></span><strong id="guide-verb"></strong></div>
+          <p id="guide-count"></p>
+          <div id="guide-strip" aria-hidden="true"></div>
+          <p id="guide-tip"></p>
+        </div>
+        <p id="guide-next-up"></p>
+      </section>
+      <div class="guide-manage">
+        <label><input id="guide-save" type="checkbox"> Keep my place on this device</label>
+        <p id="guide-privacy" role="status">Only this pattern and your current step.</p>
+        <div id="replace-mark" hidden><button type="button" id="guide-confirm">Replace bookmark</button><button type="button" id="guide-cancel">Keep previous</button></div>
+      </div>
+      <div class="guide-buttons">
+        <button id="guide-prev" type="button" aria-label="Back one group">← <span>Back</span></button>
+        <button id="guide-next" class="primary" type="button">Done, next group</button>
+      </div>
+    </div>
   </dialog>
   <noscript><p class="noscript">This interactive workshop needs JavaScript. You can still read the <a href="./assets/pattern-method.txt">pattern method</a> and <a href="./christmas.json">published NASA data</a>.</p></noscript>
 </body>

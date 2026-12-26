@@ -1,4 +1,8 @@
 import { renderSweater } from './textile.mjs';
+import { stitchLink } from './stitch-link.mjs';
+// qrcode-generator 2.0.4, Copyright (c) 2009 Kazuhiko Arase, MIT.
+// Unmodified ESM distribution; licence: assets/qrcode-generator.LICENSE.txt.
+import qrcode from './assets/qrcode-generator.mjs';
 
 const THEMES = {
   berry: { wool: '#a81743', paper: '#f5c5ce', accent: '#0c6658', name: 'Cranberry & ivory' },
@@ -13,6 +17,20 @@ const clean = (text, limit) => [...(typeof text === 'string' ? text.toWellFormed
 /** Names remain local text: no storage, link, remote asset, or URL is generated from them. */
 export const normalizeGiftName = text => clean(text, 40);
 const fit = (text, max, width) => Math.min(max, Math.floor(width / Math.max(1, [...text].reduce((sum,char)=>sum+(char.codePointAt(0)>0x2e80?1:.6),0))));
+
+/** Integer modules, four-module white quiet zone and medium error correction for printing. */
+function qrStamp(link, ink) {
+  const qr = qrcode(0, 'M'); qr.addData(link, 'Byte'); qr.make();
+  const count = qr.getModuleCount(), module = 5, quiet = 4, size = (count + quiet * 2) * module;
+  const x = Math.round(1582 - size / 2), y = 858;
+  let path = '';
+  for (let row = 0; row < count; row++) for (let col = 0; col < count;) {
+    if (!qr.isDark(row, col)) { col++; continue; }
+    const start = col; while (col < count && qr.isDark(row, col)) col++;
+    path += `M${(start + quiet) * module} ${(row + quiet) * module}h${(col - start) * module}v${module}h-${(col - start) * module}z`;
+  }
+  return `<g data-stitch-link="${xml(link)}" data-qr-modules="${count}" role="img" aria-label="Scan to knit this one"><rect x="1438" y="846" width="288" height="294" rx="2" fill="#fff" stroke="${ink}" stroke-width="2" stroke-dasharray="4 5"/><g transform="translate(${x} ${y})" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${path}" fill="#123f36"/></g><text x="1582" y="1125" font-family="Arial, sans-serif" font-size="20" font-weight="600" text-anchor="middle" fill="#123f36">Scan to knit this one</text></g>`;
+}
 
 /** Original 1800×1200 postcard. Pure ESM; the supplied chart is the sweater's actual panel. */
 export function createGiftCard(pattern, approach, { theme = 'berry', to = '', from = '' } = {}) {
@@ -29,6 +47,7 @@ export function createGiftCard(pattern, approach, { theme = 'berry', to = '', fr
   const name = clean(approach.name,80);
   const title = recipient ? `For ${recipient}` : 'A Christmas encounter';
   const signoff = sender ? `From ${sender}` : '';
+  const stitchUrl = stitchLink(pattern, theme);
   // Nested SVGs carry their own viewBox. All their resources are local fragment references.
   const sweater = renderSweater(pattern,theme).replaceAll('nk-','gift-nk-').replace('<svg ', '<svg x="70" y="168" width="775" height="850" ');
   const seal = `<g transform="translate(1610 145) rotate(12)" fill="none" stroke="${c.wool}"><circle r="76" stroke-width="2"/><circle r="64" stroke-width="1" stroke-dasharray="3 5"/><path d="M0-36V36M-36 0H36M-26-26 26 26M-26 26 26-26M-12-30 0-17 12-30M-30-12-17 0-30 12M-12 30 0 17 12 30M30-12 17 0 30 12" stroke-width="3"/></g>`;
@@ -53,13 +72,14 @@ export function createGiftCard(pattern, approach, { theme = 'berry', to = '', fr
     <text x="970" y="685" font-size="27">${distance} × the Earth–Moon distance.</text>
     ${signoff ? `<text x="970" y="786" font-family="Georgia, serif" font-style="italic" font-size="${fit(signoff,36,710)}">${xml(signoff)}</text>` : ''}
     <path d="M970 879h724" stroke="#123f36" stroke-opacity=".3" stroke-width="1"/>
-    <text x="970" y="926" font-size="23">One chosen asteroid. Two colours. ${pattern.width} stitches.</text>
-    <text x="970" y="964" font-size="23">An original flat swatch, dressed up for Christmas.</text>
-    <text x="970" y="1060" font-size="21">NASA NeoWs observation / ${approach.date} UTC</text>
-    <text x="970" y="1095" font-size="21">Object ${approach.id} / Designed with Near Knit</text>
+    <text x="970" y="926" font-size="23">Two colours. ${pattern.width} stitches.</text>
+    <text x="970" y="964" font-size="22">A flat swatch, ready for your needles.</text>
+    <text x="970" y="1060" font-size="18">NASA NeoWs / ${approach.date} UTC</text>
+    <text x="970" y="1095" font-size="18">Object ${approach.id} / Near Knit</text>
+    ${qrStamp(stitchUrl, c.wool)}
   </g>
   </svg>`;
-  return { svg, width:1800, height:1200, filename:`near-knit-${approach.id}-${approach.date}-postcard.png`, recipient, sender };
+  return { svg, width:1800, height:1200, filename:`near-knit-${approach.id}-${approach.date}-postcard.png`, recipient, sender, stitchUrl };
 }
 
 /** Browser-only rasterization of our own self-contained SVG. Never draws a remote image. */

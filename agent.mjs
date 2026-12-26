@@ -3,6 +3,24 @@ import { AcquisitionError, sanitizeDay, validateDate } from './nasa.mjs';
 const SKILLS = new Set(['beginner', 'intermediate', 'advanced']);
 const compare = (a, b) => a.lunarDistance - b.lunarDistance || a.id.localeCompare(b.id) || a.date.localeCompare(b.date);
 
+// A numbered object can appear twice under different catalog IDs in one feed.
+// Require the full provisional designation, same day and nearly identical distance.
+// The original feed stays intact. The UI can still open an exact older ID by link.
+export function distinctVisitors(records) {
+  const groups=[];
+  for(const record of [...records].sort(compare)){
+    const match=/^(?:(\d+) )?\((\d{4} [A-Z]{2}\d*)\)$/.exec(record.name);
+    const group=match && groups.find(g=>g.designation===match[2] && g.record.date===record.date &&
+      Math.abs(g.record.lunarDistance-record.lunarDistance)<.001 && (!g.number||!match[1]||match[1]===g.number));
+    if(!group){
+      groups.push({record,designation:match?.[2],number:match?.[1],aliases:[]});
+    } else if(!group.number && match[1]) {
+      group.aliases.push(group.record);group.record=record;group.number=match[1];
+    } else group.aliases.push(record);
+  }
+  return groups.map(g=>g.aliases.length ? {...g.record,aliases:g.aliases} : g.record).sort(compare);
+}
+
 function offsetDate(date, offset) {
   const value = new Date(`${date}T00:00:00Z`);
   value.setUTCDate(value.getUTCDate() + offset);
@@ -79,8 +97,12 @@ export async function runAgent(input, { provider, snapshots = new Map() } = {}) 
       audit.push({ step: 'stop', message: config.allowNearbyDates ? 'No Earth approach found within the allowed ±3-day window.' : 'No Earth approach on this date; nearby search was not authorized.' });
       return output('no-match', { reason: 'NO_APPROACH' });
     }
-    candidates = [...candidates].sort(compare);
-    const unseen = candidates.filter(record => !config.history.has(record.id));
+    candidates = distinctVisitors(candidates);
+    for(const record of candidates) if(record.aliases?.length) {
+      audit.push({step:'group',message:`Grouped ${record.aliases.map(r=>r.id).join(', ')} with ${record.name} for this approach. Both IDs identify one visitor.`});
+    }
+    const made=record=>config.history.has(record.id)||record.aliases?.some(alias=>config.history.has(alias.id));
+    const unseen = candidates.filter(record => !made(record));
     if (!unseen.length) {
       audit.push({ step: 'stop', message: 'Every candidate in this date window is already in local made-history. No duplicate gift selected.' });
       return output('no-match', { reason: 'ALREADY_MADE' });
@@ -93,11 +115,11 @@ export async function runAgent(input, { provider, snapshots = new Map() } = {}) 
       `Closest unused Earth approach in the nearest eligible date group: ${selected.lunarDistance} lunar distances.`,
       `Pattern brief uses ${config.width} stitches and ${config.skill} technique limits.`,
     ];
-    const skipped = candidates.filter(record => config.history.has(record.id));
+    const skipped = candidates.filter(made);
     if (skipped.length) {
       const message = `Skipped ${skipped.length} already-made asteroid ID(s) from local history; selected another on the eligible date.`;
       reasons.push(message);
-      fallbacks.push({ type: 'history', skippedIds: [...new Set(skipped.map(record => record.id))], message });
+      fallbacks.push({ type: 'history', skippedIds: [...new Set(skipped.flatMap(r=>[r,...(r.aliases??[])]).map(r=>r.id).filter(id=>config.history.has(id)))], message });
     }
     const designBrief = config.skill === 'beginner' ?
       'Two-color, readable asteroid silhouette with short floats or explicit catch points; no shaping in the chart.' :

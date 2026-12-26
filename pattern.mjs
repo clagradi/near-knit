@@ -24,7 +24,8 @@ function random(seed) {
  * @param {{width?:number,skill?:'beginner'|'intermediate'|'advanced'}} options
  * @returns {object} Serializable chart, with matrix[y][x] viewed from the right side.
  */
-export function createPattern(approach, { width = 64, skill = 'intermediate' } = {}) {
+export function createPattern(approach, { width = 64, skill = 'intermediate', edition = 2 } = {}) {
+  if (edition !== 1 && edition !== 2) throw new RangeError('Choose chart edition 1 or 2');
   if (!Number.isInteger(width) || width < 40 || width > 120) throw new RangeError('width must be an integer from 40 to 120 stitches');
   if (!Object.hasOwn(LIMITS, skill)) throw new RangeError('skill must be beginner, intermediate, or advanced');
   if (!approach || typeof approach !== 'object') throw new TypeError('An approach record is required');
@@ -55,11 +56,13 @@ export function createPattern(approach, { width = 64, skill = 'intermediate' } =
   const cx = Math.floor(width / 2) + 2;
   const cy = 23 + Math.floor(radius / 2);
   const ry = radius - 2;
-  // Slow, distant approaches have fewer streaks; a close visitor gets a busier wake.
-  const trailCount = clamp(5 - Math.floor(Math.log2(distance + 1)), 2, 5);
+  // Edition 1 reproduces the recorded Sprite run. On the winter feed that
+  // curve saturates. Edition 2 spaces the bands 40 lunar distances apart.
+  const band = edition === 1 ? Math.floor(Math.log2(distance + 1)) : Math.floor(distance / 40);
+  const trailCount = clamp(5 - band, 2, 5);
   const trailLength = Math.max(4, cx - radius - 3);
   for (let i = 0; i < trailCount; i++) {
-    const y = cy - 5 + i * 3;
+    const y = cy - (edition === 1 ? 5 : 9) + i * 3;
     line(3 + (i % 2) * 2, y + 2, 3 + trailLength - 2, y);
   }
   for (let y = -ry; y <= ry; y++) for (let x = -radius; x <= radius; x++) {
@@ -133,12 +136,12 @@ export function createPattern(approach, { width = 64, skill = 'intermediate' } =
   return {
     width, height, matrix, rows, catchPlan, warnings,
     palette: [{ token: 0, name: 'Midnight sky', hex: '#14283c' }, { token: 1, name: 'Moonlit wool', hex: '#f9ecd4' }],
-    mapping: { seed, meanDiameterMeters: meanDiameter, radiusStitches: radius, lunarDistance: distance, trailCount, trailLength, craterCenters, date, maxFloatStitches: maxFloat, skill },
+    mapping: { edition, seed, meanDiameterMeters: meanDiameter, radiusStitches: radius, lunarDistance: distance, trailCount, trailLength, craterCenters, date, maxFloatStitches: maxFloat, skill },
     approach: { id: approach.id ?? null, name: approach.name ?? 'Asteroid', date },
     instructions: [
       `Cast on ${width} stitches in colour 0. Work a separate garter border if desired; border stitches are additional to the chart.`,
       `Work ${height} chart rows in stockinette, starting at the bottom right. Odd rows: knit right-to-left. Even rows: purl left-to-right.`,
-      `Use the row catch plan to split horizontal floats longer than ${maxFloat} stitches, trapping the carried yarn behind the fabric without changing the visible stitch colour.`,
+      `Use the row catch plan to split horizontal floats longer than ${maxFloat} stitches, catching the carried yarn on the wrong side (away on knit rows, facing you on purl rows). Keep the stitch colour unchanged.`,
       'Bind off loosely. Weave in ends, wash/block the swatch, and inspect gauge, puckering, and catch show-through before adapting any garment.',
     ],
   };

@@ -1,0 +1,61 @@
+#sky-ticket{border:0;text-align:left;transition:transform .18s ease, box-shadow .18s ease}
+#sky-ticket .ticket-label{font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#sky-ticket:hover:not(:disabled),#sky-ticket:focus-visible{transform:rotate(-1deg) translateY(-2px);box-shadow:4px 7px 0 #123f3624}
+#sky{max-width:100%;width:min(1020px,96%);max-height:96dvh;background:var(--fir);color:var(--paper);border:0;padding:0;overscroll-behavior:contain}
+#sky::backdrop{background:#082622bc;backdrop-filter:blur(6px)}
+.sky-head{display:flex;justify-content:space-between;align-items:flex-start;padding:26px 36px 20px;border-bottom:1px dashed #fffbee80}
+.sky-head p{font-size:13px;font-weight:650;margin-bottom:9px;color:var(--yellow)}
+.sky-head h2{font:650 46px/1.05 Public,Arial,sans-serif;letter-spacing:-1.55px;margin-bottom:0}
+#sky-close{background:transparent;border:0;color:inherit;font-size:33px;font-weight:350;width:48px;height:48px;line-height:1;margin-right:-10px}
+#sky :focus-visible{outline-color:var(--yellow);outline-offset:1px}
+#sky-pick:focus-visible{outline-color:var(--red)}
+.sky-layout{display:grid;grid-template-columns:1.16fr 1fr}
+.sky-layout section{min-width:0;padding:28px 36px 32px}
+.sky-layout h3{margin:0;font:650 22px/1.22 Public,Arial,sans-serif;letter-spacing:-.7px}
+.sky-queue p{font-size:14px;line-height:1.6;color:#e3f2ed;margin:9px 0 0;max-width:49ch}
+#sky-list{display:grid;margin:19px 0 20px;gap:3px}
+#sky-list button{border:0;background:transparent;color:inherit;padding:12px 13px;font-size:15px;display:grid;grid-template-columns:119px 1fr 62px;gap:14px;text-align:left;align-items:center;font-variant-numeric:tabular-nums;min-height:48px}
+#sky-list button:hover{background:#21584b}
+#sky-list button[aria-pressed=true]{color:var(--fir);background:var(--yellow);font-weight:690}
+#sky-list button strong{text-align:right;font-size:17px}
+#sky-list small{display:block;font-weight:500;font-size:12px}
+.sky-range{height:1px;position:relative;background:currentColor;margin-inline:4px}
+.sky-range::after{position:absolute;background:currentColor;width:10px;height:10px;content:"";left:var(--distance);border-radius:50%;transform:translate(-50%,-50%)}
+#sky-list [aria-pressed=true] .sky-range::after{width:16px;height:16px;background:var(--red);outline:2px solid currentColor;outline-offset:2px}
+.sky-queue a{display:inline-block;font-size:13px;font-weight:640;color:var(--yellow);padding-block:12px}
+.sky-queue #sky-proof{font-size:13px}
+.sky-specimen{display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:var(--paper);color:var(--fir);gap:18px}
+.sky-specimen h3{font-size:28px}
+.sky-key{margin:12px 0 4px;display:grid;grid-template-columns:max-content auto;gap:8px 18px;font-size:15px;line-height:1.5}
+.sky-key dt{font-weight:650}
+.sky-key dd{margin:0}
+.sky-motif svg{display:block;width:100%;height:auto;max-height:min(310px,38vh);transform:rotate(3deg)}
+#sky-pick{justify-content:center;font-size:15px;min-height:50px}
+@media(min-width:701px) and (max-width:900px){
+  .sky-layout section{padding:21px}
+  .sky-head{padding:22px}
+  #sky-list button{gap:7px;grid-template-columns:106px 1fr 59px;font-size:14px}
+  .sky-key{font-size:13px;gap:9px}
+}
+@media(max-width:700px){
+  #sky{width:100%;max-height:100dvh;height:100dvh}
+  .sky-head{padding:13px 6%;align-items:center}
+  .sky-head p{margin-bottom:6px;font-size:12px}
+  .sky-head h2{font-size:30px}
+  .sky-layout{display:flex;flex-direction:column-reverse}
+  .sky-layout section{padding:18px 6%}
+  .sky-layout .sky-specimen{display:grid;grid-template-columns:31% 1fr;gap:10px 12px;align-items:center;position:sticky;top:0;z-index:1;box-shadow:0 6px 12px #062d2538}
+  .sky-specimen h3{font-size:17px}
+  .sky-specimen .sky-key{grid-template-columns:1fr;gap:0;margin:6px 0 0;font-size:12px}
+  .sky-key dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sky-specimen button{grid-column:span 2}
+  .sky-motif svg{max-height:94px}
+  #sky-pick{min-height:44px;padding-block:10px;font-size:14px}
+  .sky-queue h3{font-size:18px}
+  #sky-list{margin:12px 0;gap:2px}
+  #sky-list button{font-size:13px;grid-template-columns:97px 1fr 50px;min-height:44px;padding:8px;gap:10px}
+  #sky-list button strong{font-size:14px}
+  .sky-queue p,.sky-queue #sky-proof{font-size:12px}
+}
+@media(max-height:500px){.sky-layout .sky-specimen{position:static}}
+@media print{#sky{display:none!important}}

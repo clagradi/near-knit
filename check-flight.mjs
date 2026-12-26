@@ -2,7 +2,7 @@
 import {createNasaProvider} from './nasa.mjs';
 import {runAgent} from './agent.mjs';
 import {createPattern} from './pattern.mjs';
-const request = {date:process.argv[2] ?? '2026-12-25', width:64,skill:'beginner'};
+const request = {date:process.argv[2] ?? '2026-12-25', width:64,skill:'beginner',edition:2};
 const cache = new Map();
 const provider = createNasaProvider({});
 const result = await runAgent({...request,saveSnapshot:true}, {provider,snapshots:cache});

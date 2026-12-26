@@ -10,22 +10,24 @@ Near Knit picks the closest visitor you haven't made, draws a hat on it, then wo
 
 ## Try it in a minute
 
-1. Keep 25 December, select **Learning** and set the width to 64. Open the chart and compare the direction and catch points on rows 1 and 2.
-2. Opt in to local history, then choose **Made this. Find the next.** The first asteroid stays in your history. The agent explains why it passed over it.
-3. Choose **Make a gift postcard**. Add a name or two, then download an 1800 × 1200 PNG of your own sweater. The names stay on this page and out of the filename.
-4. Save the chart as SVG, download stitch instructions as JSON or print. Clear history to reset.
+1. Open the yellow **flight log**. Compare (2019 YZ3) and (2016 AG9). The first gets five streaks, the second four. Close the log to keep the nearest one.
+2. Select Pine, then **Make a gift postcard**. Download the 1800 × 1200 PNG. Scan the stamp or [try this card’s pattern](https://clagradi.github.io/near-knit/#knit=3959221,2026-12-25,64,intermediate,pine). The name is printed only on the card. The link carries the object, date, stitch count, float plan and colours.
+3. Choose **Knit along** and enter row 24. Purl five, catch the ivory strand on the side facing you, then advance twice. With **Keep my place** selected, reload and pick up at stitch 11. You can step back across a turn.
+4. Save or print the chart. The gauge panel estimates its dimensions from a washed sample. Once finished, enable made history and choose **Made this. Find the next.** Your row bookmark and made history are separate. Remove either whenever you like.
 
-The web edition runs the actual selection and chart code in your browser. It uses [30 published observations](days.json) from five UTC dates, collected on 26 December 2026. You don't need an account. There are no tracking scripts. History stays on your device if you enable it.
+The web edition runs the actual selection and chart code in your browser. It uses [30 published observations](days.json) from five UTC dates, collected on 26 December 2026. You don't need an account. That gives 29 distinct visitors. On 1 January the feed lists [613397 (2006 FE)](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=613397) twice with different IDs. We group matching provisional designations on the same day when distances agree within 0.001 lunar distances, preferring the numbered record. Either ID in your history prevents a duplicate. The raw observations remain unchanged.
+
+Every selection and row calculation happens locally. There are no tracking scripts. Only an explicit opt-in writes a bookmark or made list to this browser. A shared card opens the sender’s chosen pattern even if the recipient already made it. No one else’s progress travels with it.
 
 ## Where the Sprite comes in
 
 The connected agent runs in a [Fly.io Sprite](https://fly.io/sprites/). It discovers the [NASA NeoWs](https://api.nasa.gov/#NeoWs) connector and requests one day through its gateway. The connector adds the credential. The agent checks the date, body, distances and dimensions, ranks candidates, excludes gifts you've already made, then plans a chart under the requested float limit. It can reuse a saved day or try nearby dates with permission. When support runs out it stops and explains why. Selection and stitch planning are deterministic.
 
-The [Sprite receipt](evidence/flight.json) records **(2019 YZ3)** at **22.8487852319 lunar distances**. After excluding its ID the next selection was **3739257**. The second run reused the first observation set. [Proof tests](tests/proof.test.mjs) reproduce both choices using the separately published feed. NASA's records can be revised. This is craft data, unsuitable for assessing impact risk.
+The [Sprite receipt](evidence/flight.json) records **(2019 YZ3)** at **22.8487852319 lunar distances**. After excluding its ID the next selection was **3739257**. The second run reused the first observation set. The archived run used the first edition of the chart. The [method](CHART.md) explains the revised distance bands. The proof test also reproduces the old stitch count and catch plan length. [Proof tests](tests/proof.test.mjs) reproduce both choices using the separately published feed. NASA's records can be revised. This is craft data, unsuitable for assessing impact risk.
 
 ## Local setup
 
-Node.js 22.18 or later. No runtime packages or secrets.
+Node.js 22.18 or later. No install or secrets needed for the workshop. The browser test suite uses the development dependencies.
 
 ```sh
 node serve.mjs
@@ -37,7 +39,7 @@ node cli.mjs --published --date 2026-12-25 --skill beginner --width 64
 npm test
 # Browser checks only
 npm ci
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run test:web
 ```
 
@@ -54,4 +56,4 @@ flyctl sprites exec -o personal -s near-knit --no-port-forward \
 
 `capture.mjs` collects the five date buckets for a new snapshot. The CLI flags for caching, opting in to history and handling failures are in [RUN.md](RUN.md).
 
-Built for Fly.io Hack-mas. Code and artwork were developed with Codex. The illustrations are programmatic SVG. Barlow Condensed and Public Sans are bundled under the licenses in `assets/`. The astronomical observations come from NASA/JPL. No NASA endorsement is implied.
+Built for Fly.io Hack-mas. Code and artwork were developed with Codex. The illustrations are programmatic SVG. Barlow Condensed and Public Sans are bundled under the licenses in `assets/`. The local QR encoder is Kazuhiko Arase’s [qrcode-generator 2.0.4](https://www.npmjs.com/package/qrcode-generator/v/2.0.4), under the [MIT license](assets/qrcode-generator.LICENSE.txt). The astronomical observations come from NASA/JPL. No NASA endorsement is implied.
